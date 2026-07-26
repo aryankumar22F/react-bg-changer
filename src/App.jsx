@@ -1,92 +1,46 @@
 import { useState } from "react"
 
 function App() {
-  const [color, setColor] = useState("olive")
+const [color, setColor] = useState("olive")
 
-  return (
-    <div
-      className="w-full h-screen duration-200"
-      style={{ backgroundColor: color }}
-    >
-      <div className="fixed flex  justify-center bottom-12 inset-x-0 px-2">
-        
-        <div className="flex flex-wrap justify-center gap-3 shadow-lg bg-white px-3 py-2 rounded-3xl">
-          
-         <button
-         onClick={() => setColor("red")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "red"}}
-         >Red</button>
+const colors = [
+"red",
+"green",
+"blue",
+"orange",
+"lime",
+"gray",
+"purple",
+"black",
+"cyan",
+"fuchsia",
+]
 
-         <button
-         onClick={() => setColor("Green")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "Green"}}
-         >Green</button>
+return (
+<div
+className="min-h-screen w-full duration-200"
+style={{ backgroundColor: color }}
+> <div className="fixed inset-x-0 bottom-6 z-10 flex justify-center px-3 sm:bottom-10 sm:px-4">
 
-         <button
-         onClick={() => setColor("blue")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "blue"}}
-         >Blue</button>
+    <div className="flex max-w-full flex-wrap justify-center gap-2 rounded-3xl bg-white/95 p-3 shadow-2xl backdrop-blur-sm sm:gap-3 sm:p-4">
 
-         <button
-         onClick={() => setColor("orange")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "orange"}}
-         >Orange</button>
+      {colors.map((colorName) => (
+        <button
+          key={colorName}
+          onClick={() => setColor(colorName)}
+          className="min-w-[72px] rounded-full px-3 py-2 text-xs font-semibold text-white shadow-md transition-all duration-200 hover:scale-105 active:scale-95 sm:min-w-[85px] sm:px-4 sm:py-2 sm:text-sm"
+          style={{ backgroundColor: colorName }}
+        >
+          {colorName.charAt(0).toUpperCase() + colorName.slice(1)}
+        </button>
+      ))}
 
-         <button
-         onClick={() => setColor("lime")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "lime"}}
-         >Lime</button>
-
-         <button
-         onClick={() => setColor("gray")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "gray"}}
-         >Gray</button>
-
-         <button
-         onClick={() => setColor("purple")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "purple"}}
-         >Purple</button>
-
-         <button
-         onClick={() => setColor("black")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "black"}}
-         >Black</button>
-
-         <button
-         onClick={() => setColor("cyan")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "cyan"}}
-         >Cyan</button>
-
-         <button
-         onClick={() => setColor("fuchsia")}
-         className="outline-none px-4 py-1 rounded-full 
-         text-white shadow-lg"
-         style={{backgroundColor: "fuchsia"}}
-         >Fuchsia</button>
-
-        </div>
-
-      </div>
     </div>
-  )
+
+  </div>
+</div>
+
+)
 }
 
 export default App
